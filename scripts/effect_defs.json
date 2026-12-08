@@ -1,0 +1,110 @@
+{
+  "_comment": "卡牌效果的机器可读定义。卡名/描述/价格/稀有度全部来自 cards_design.xlsx；这里只描述『规则语义』，由 sync_excel.py 合并后写入 src/data/*.json。新增卡牌时在此登记一条即可。",
+  "jokers": {
+    "JK_01": { "effects": [{ "t": "score", "op": "add_mult", "v": 4 }] },
+    "JK_02": { "effects": [{ "t": "card", "op": "add_mult", "v": 3, "suit": "diamonds" }] },
+    "JK_03": { "effects": [{ "t": "card", "op": "add_mult", "v": 3, "suit": "hearts" }] },
+    "JK_04": { "effects": [{ "t": "card", "op": "add_mult", "v": 3, "suit": "spades" }] },
+    "JK_05": { "effects": [{ "t": "card", "op": "add_mult", "v": 3, "suit": "clubs" }] },
+    "JK_06": { "effects": [{ "t": "score", "op": "add_mult", "v": 8, "hand": "pair" }] },
+    "JK_07": { "effects": [{ "t": "score", "op": "add_mult", "v": 12, "hand": "three_kind" }] },
+    "JK_08": { "effects": [{ "t": "score", "op": "add_mult", "v": 10, "hand": "two_pair" }] },
+    "JK_09": { "effects": [{ "t": "score", "op": "add_mult", "v": 12, "hand": "straight" }] },
+    "JK_10": { "effects": [{ "t": "score", "op": "add_mult", "v": 10, "hand": "flush" }] },
+    "JK_11": { "effects": [{ "t": "score", "op": "add_chips", "v": 50, "hand": "pair" }] },
+    "JK_12": { "effects": [{ "t": "score", "op": "add_chips", "v": 100, "hand": "three_kind" }] },
+    "JK_13": { "effects": [{ "t": "score", "op": "add_chips", "v": 80, "hand": "two_pair" }] },
+    "JK_14": { "effects": [{ "t": "score", "op": "add_chips", "v": 100, "hand": "straight" }] },
+    "JK_15": { "effects": [{ "t": "score", "op": "add_chips", "v": 80, "hand": "flush" }] },
+    "JK_16": { "effects": [{ "t": "score", "op": "add_mult", "v": 20, "played_lte": 3 }] },
+    "JK_17": { "effects": [{ "t": "held_phase", "op": "retrigger_held" }] },
+    "JK_18": { "effects": [{ "t": "passive", "op": "debt_limit", "v": 20 }] },
+    "JK_19": {
+      "effects": [
+        { "t": "score", "op": "add_mult", "v": 15 },
+        { "t": "round_end", "op": "destroy_chance", "num": 1, "den": 6 }
+      ]
+    },
+    "JK_20": {
+      "unlock": { "afterDestroyed": "JK_19" },
+      "effects": [
+        { "t": "score", "op": "mul_mult", "v": 3 },
+        { "t": "round_end", "op": "destroy_chance", "num": 1, "den": 1000 }
+      ]
+    },
+    "JK_21": { "effects": [{ "t": "card", "op": "add_mult", "v": 8, "ranks": ["A", "2", "3", "5", "8"] }] },
+    "JK_22": { "effects": [{ "t": "card", "op": "add_chips", "v": 30, "face": true }] },
+    "JK_23": { "effects": [{ "t": "score", "op": "add_mult_per_joker", "v": 3 }] },
+    "JK_24": { "effects": [{ "t": "round_end", "op": "money_per_unused_discard", "v": 2, "require_no_discard": true }] },
+    "JK_25": {
+      "state": { "counter": 0 },
+      "effects": [
+        { "t": "play", "op": "streak_no_face", "v": 1, "reset_on_face": true },
+        { "t": "score", "op": "add_mult_from_state", "field": "counter" }
+      ]
+    },
+    "JK_26": { "effects": [{ "t": "score", "op": "add_mult_per_money", "v": 1, "step": 5 }] },
+    "JK_27": { "effects": [{ "t": "blind_select", "op": "devour_right", "mult_per_price": 2 }] },
+    "JK_28": { "effects": [{ "t": "passive", "op": "copy_right" }] },
+    "JK_29": { "effects": [{ "t": "passive", "op": "copy_leftmost" }] },
+    "JK_30": { "effects": [{ "t": "passive", "op": "rule", "four_card_hands": ["flush", "straight"] }] },
+    "JK_31": { "effects": [{ "t": "passive", "op": "rule", "gapped_straight": true }] },
+    "JK_32": { "effects": [{ "t": "play", "op": "create_consumable", "kind": "tarot", "money_lte": 4 }] },
+    "JK_33": { "effects": [{ "t": "held", "op": "mul_mult", "v": 1.5, "rank": "K" }] },
+    "JK_34": { "effects": [{ "t": "passive", "op": "prob_double" }] },
+    "JK_35": { "effects": [{ "t": "card", "op": "retrigger", "times": 1, "face": true }] },
+    "JK_36": { "effects": [{ "t": "card", "op": "retrigger", "times": 2, "first_only": true }] },
+    "JK_37": { "state": { "mult": 0 }, "effects": [{ "t": "card", "op": "absorb_enhancement", "v": 0.1 }] },
+    "JK_38": { "effects": [{ "t": "score", "op": "add_chips_per_money", "v": 2, "step": 1 }] },
+    "JK_39": { "effects": [{ "t": "score", "op": "add_mult_per_money", "v": 2, "step": 5 }] },
+    "JK_40": {
+      "state": { "mult": 0 },
+      "effects": [{ "t": "blind_select", "op": "sacrifice_grow", "v": 0.5, "destroy_random_other": true, "only": ["small", "big"] }]
+    },
+    "JK_41": { "effects": [{ "t": "score", "op": "add_mult_per_missing_card", "v": 4, "base": 52 }] },
+    "JK_42": { "effects": [{ "t": "score", "op": "random_mult", "min": 0, "max": 23 }] },
+    "JK_43": { "state": { "mult": 0 }, "effects": [{ "t": "card_added", "op": "grow_mult", "v": 0.25 }] },
+    "JK_44": {
+      "state": { "mult": 0, "counter": 0 },
+      "effects": [{ "t": "discard", "op": "grow_every", "every": 23, "v": 1 }]
+    },
+    "JK_45": { "effects": [{ "t": "passive", "op": "rule", "suit_groups": [["hearts", "diamonds"], ["spades", "clubs"]] }] }
+  },
+  "consumables": {
+    "TR_01": { "op": "copy_last_consumable" },
+    "TR_02": { "op": "enhance", "enhance": "lucky", "max": 2 },
+    "TR_03": { "op": "enhance", "enhance": "mult", "max": 2 },
+    "TR_04": { "op": "create_random", "kind": "tarot", "count": 2 },
+    "TR_05": { "op": "enhance", "enhance": "bonus", "max": 2 },
+    "TR_06": { "op": "enhance", "enhance": "wild", "max": 1 },
+    "TR_07": { "op": "enhance", "enhance": "steel", "max": 1 },
+    "TR_08": { "op": "enhance", "enhance": "glass", "max": 1 },
+    "TR_09": { "op": "double_money", "cap": 20 },
+    "TR_10": { "op": "edition_random", "num": 1, "den": 4 },
+    "TR_11": { "op": "rank_up", "max": 2 },
+    "TR_12": { "op": "destroy_selected", "max": 2 },
+    "TR_13": { "op": "copy_right_to_left", "exact": 2 },
+    "TR_14": { "op": "sell_value_cash", "cap": 50 },
+    "TR_15": { "op": "enhance", "enhance": "gold", "max": 1 },
+    "TR_16": { "op": "convert_suit", "max": 3, "needs_suit": true },
+    "SP_01": { "op": "destroy_random_hand", "count": 5, "money": 20 },
+    "SP_02": { "op": "create_joker", "rarity": "legendary" },
+    "SP_03": { "op": "level_all" },
+    "SP_04": { "op": "negative_edition", "hand_size_delta": -1 },
+    "SP_05": { "op": "copy_joker_destroy_others" }
+  },
+  "planetHandMap": {
+    "PL_01": ["high_card", "pair", "two_pair", "three_kind", "straight", "flush", "full_house", "four_kind", "straight_flush"]
+  },
+  "planetNames": {
+    "high_card": "黄毛",
+    "pair": "绿毛",
+    "two_pair": "紫毛",
+    "three_kind": "红毛",
+    "straight": "蓝毛",
+    "flush": "白毛",
+    "full_house": "黑毛",
+    "four_kind": "粉毛",
+    "straight_flush": "金毛"
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "meta": {
+    "source": "cards_design.xlsx",
+    "generatedAt": "2026-12-08 18:48:03",
+    "jokerCount": 45,
+    "consumableCount": 30,
+    "warnings": [
+      "[消耗品] PL_01 是聚合行，已按牌型展开为 9 张 219牌（卡名为脚本占位命名，可在 effect_defs.json 的 planetNames 里改）"
+    ]
+  },
+  "terms": {
+    "units": {
+      "chips": {
+        "name": "排面值",
+        "raw": "排面值 (Face)",
+        "origin": "筹码 (Chips)",
+        "desc": "蓝色数值，代表基础分数"
+      },
+      "mult": {
+        "name": "嘴硬倍率",
+        "raw": "嘴硬倍率 (Copium)",
+        "origin": "倍率 (Mult)",
+        "desc": "红色数值，代表乘数爆发",
+        "short": "倍率"
+      },
+      "money": {
+        "name": "生活费",
+        "raw": "生活费 (¥)",
+        "origin": "金钱 ($)",
+        "desc": "购买卡牌与计算利息(每$5得$1)"
+      }
+    },
+    "categories": {
+      "joker": {
+        "name": "泡面牌",
+        "origin": "小丑牌"
+      },
+      "tarot": {
+        "name": "候面牌",
+        "origin": "塔罗牌"
+      },
+      "planet": {
+        "name": "219牌",
+        "origin": "星球牌"
+      },
+      "spectral": {
+        "name": "社死牌",
+        "origin": ""
+      }
+    },
+    "suits": {
+      "hearts": {
+        "name": "浪漫",
+        "symbol": "♥",
+        "color": "#e5484d",
+        "origin": "♥ 红桃 (Hearts)"
+      },
+      "spades": {
+        "name": "虚荣",
+        "symbol": "♠",
+        "color": "#1d2433",
+        "origin": "♠ 黑桃 (Spades)"
+      },
+      "diamonds": {
+        "name": "抠门",
+        "symbol": "♦",
+        "color": "#e5484d",
+        "origin": "♦ 方块 (Diamonds)"
+      },
+      "clubs": {
+        "name": "阴暗",
+        "symbol": "♣",
+        "color": "#1d2433",
+        "origin": "♣ 梅花 (Clubs)"
+      }
+    },
+    "bosses": [
+      {
+        "key": "hook",
+        "name": "考场外的五分钟",
+        "origin": "Boss 1: 钩子 (The Hook)",
+        "desc": "每次出牌后随机弃掉 2 张手牌",
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#fde8e8\" stroke=\"#1d2433\" stroke-width=\"2.2\" /><circle cx=\"50\" cy=\"52\" r=\"26\" fill=\"#ffffff\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><line x1=\"50\" y1=\"52\" x2=\"50\" y2=\"34\" stroke=\"#1d2433\" stroke-width=\"3\" stroke-linecap=\"round\" /><line x1=\"50\" y1=\"52\" x2=\"62\" y2=\"58\" stroke=\"#1d2433\" stroke-width=\"3\" stroke-linecap=\"round\" /><circle cx=\"50\" cy=\"52\" r=\"3\" fill=\"#1d2433\" stroke=\"#1d2433\" stroke-width=\"0\" /><rect x=\"70\" y=\"20\" width=\"22\" height=\"26\" rx=\"2\" fill=\"#ffffff\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><line x1=\"74\" y1=\"28\" x2=\"88\" y2=\"28\" stroke=\"#9aa5b1\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><line x1=\"74\" y1=\"34\" x2=\"88\" y2=\"34\" stroke=\"#9aa5b1\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><line x1=\"74\" y1=\"40\" x2=\"84\" y2=\"40\" stroke=\"#9aa5b1\" stroke-width=\"1.6\" stroke-linecap=\"round\" /><text x=\"50\" y=\"94\" font-size=\"11\" font-weight=\"800\" fill=\"#e5484d\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">5分钟</text></svg>"
+      },
+      {
+        "key": "club",
+        "name": "提前回寝的C先生",
+        "origin": "Boss 2: 俱乐部 (The Club)",
+        "desc": "所有梅花牌失效(Debuff)",
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#fff0de\" stroke=\"#1d2433\" stroke-width=\"2.2\" /><rect x=\"28\" y=\"20\" width=\"44\" height=\"70\" rx=\"4\" fill=\"#b45309\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><circle cx=\"64\" cy=\"56\" r=\"3\" fill=\"#eab308\" stroke=\"#1d2433\" stroke-width=\"1.8\" /><text x=\"50\" y=\"50\" font-size=\"26\" font-weight=\"800\" fill=\"#1d2433\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">C</text><path d=\"M20 20 L20 90\" fill=\"none\" stroke=\"#9aa5b1\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"50\" y=\"14\" font-size=\"9\" font-weight=\"800\" fill=\"#1d2433\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">提前回寝</text></svg>"
+      },
+      {
+        "key": "tooth",
+        "name": "逛商场的W女士",
+        "origin": "Boss 3: 牙齿 (The Tooth)",
+        "desc": "每打出一张牌损失 $1",
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#ffe9f0\" stroke=\"#1d2433\" stroke-width=\"2.2\" /><path d=\"M30 100 L32 74 Q34 64 44 62 L56 62 Q66 64 68 74 L70 100Z\" fill=\"#ff8fa3\" stroke=\"#1d2433\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"50\" cy=\"42\" r=\"18\" fill=\"#f7cfa8\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><path d=\"M32 42 Q30 18 50 17 Q70 18 68 42 Q64 26 50 26 Q36 26 32 42Z\" fill=\"#5b3a29\" stroke=\"#1d2433\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><circle cx=\"44\" cy=\"43\" r=\"2.2\" fill=\"#1d2433\" stroke=\"#1d2433\" stroke-width=\"0\" /><circle cx=\"56\" cy=\"43\" r=\"2.2\" fill=\"#1d2433\" stroke=\"#1d2433\" stroke-width=\"0\" /><path d=\"M44 52 Q50 56 56 52\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"68\" y=\"56\" width=\"20\" height=\"24\" rx=\"3\" fill=\"#f59e0b\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><text x=\"78\" y=\"72\" font-size=\"13\" font-weight=\"800\" fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">W</text><text x=\"22\" y=\"26\" font-size=\"12\" font-weight=\"800\" fill=\"#e5484d\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">-$1</text></svg>"
+      },
+      {
+        "key": "water",
+        "name": "水房占满的双手",
+        "origin": "Boss 4: 水 (The Water)",
+        "desc": "本关初始弃牌次数为 0",
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#e8f3ff\" stroke=\"#1d2433\" stroke-width=\"2.2\" /><rect x=\"16\" y=\"44\" width=\"68\" height=\"34\" rx=\"6\" fill=\"#cfe8ff\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><line x1=\"50\" y1=\"44\" x2=\"50\" y2=\"78\" stroke=\"#1d2433\" stroke-width=\"2\" stroke-linecap=\"round\" /><path d=\"M26 38 q4 -6 0 -12 M44 36 q4 -6 0 -12 M60 36 q4 -6 0 -12 M76 38 q4 -6 0 -12\" fill=\"none\" stroke=\"#3b82f6\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M24 60 q8 -8 16 0 q-8 8 -16 0Z\" fill=\"#f7cfa8\" stroke=\"#1d2433\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M60 60 q8 -8 16 0 q-8 8 -16 0Z\" fill=\"#f7cfa8\" stroke=\"#1d2433\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"50\" y=\"92\" font-size=\"11\" font-weight=\"800\" fill=\"#3b82f6\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">弃牌=0</text></svg>"
+      },
+      {
+        "key": "needle",
+        "name": "透支的花呗",
+        "origin": "Boss 5: 针 (The Needle)",
+        "desc": "本关只能出 1 次牌（但目标分降低）",
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#fde8e8\" stroke=\"#1d2433\" stroke-width=\"2.2\" /><rect x=\"18\" y=\"28\" width=\"64\" height=\"40\" rx=\"5\" fill=\"#2b3346\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><rect x=\"18\" y=\"38\" width=\"64\" height=\"8\" rx=\"0\" fill=\"#eab308\" stroke=\"#1d2433\" stroke-width=\"0\" /><text x=\"50\" y=\"60\" font-size=\"13\" font-weight=\"800\" fill=\"#ffffff\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">花呗</text><path d=\"M30 78 L70 78 M40 86 L60 86\" fill=\"none\" stroke=\"#e5484d\" stroke-width=\"3\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"50\" y=\"22\" font-size=\"11\" font-weight=\"800\" fill=\"#e5484d\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">只出1次</text></svg>"
+      },
+      {
+        "key": "wall",
+        "name": "萝卜丁口红",
+        "origin": "Boss 6: 墙 (The Wall)",
+        "desc": "超大目标分数（正常 Boss 的 2 倍）",
+        "svgContent": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" width=\"100\" height=\"100\"><rect x=\"2\" y=\"2\" width=\"96\" height=\"96\" rx=\"12\" fill=\"#ffe4e1\" stroke=\"#1d2433\" stroke-width=\"2.2\" /><path d=\"M42 20 L58 20 L60 56 L40 56Z\" fill=\"#e5484d\" stroke=\"#1d2433\" stroke-width=\"2.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><rect x=\"38\" y=\"54\" width=\"24\" height=\"30\" rx=\"3\" fill=\"#eab308\" stroke=\"#1d2433\" stroke-width=\"2.5\" /><path d=\"M40 56 Q50 64 60 56\" fill=\"none\" stroke=\"#1d2433\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><path d=\"M44 34 L56 34\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" /><text x=\"50\" y=\"94\" font-size=\"11\" font-weight=\"800\" fill=\"#e5484d\" text-anchor=\"middle\" font-family=\"system-ui,-apple-system,sans-serif\">目标×2</text></svg>"
+      }
+    ]
+  },
+  "hands": [
+    {
+      "key": "high_card",
+      "name": "挽尊",
+      "desc": "单张最高牌计分",
+      "chips": 5,
+      "mult": 1,
+      "levelChips": 10,
+      "levelMult": 1,
+      "order": 1
+    },
+    {
+      "key": "pair",
+      "name": "精算",
+      "desc": "两张同点数牌",
+      "chips": 10,
+      "mult": 2,
+      "levelChips": 15,
+      "levelMult": 1,
+      "order": 2
+    },
+    {
+      "key": "two_pair",
+      "name": "牌坊",
+      "desc": "两组同点数牌",
+      "chips": 20,
+      "mult": 2,
+      "levelChips": 20,
+      "levelMult": 1,
+      "order": 3
+    },
+    {
+      "key": "three_kind",
+      "name": "跟风",
+      "desc": "三张同点数牌",
+      "chips": 30,
+      "mult": 3,
+      "levelChips": 20,
+      "levelMult": 2,
+      "order": 4
+    },
+    {
+      "key": "straight",
+      "name": "消费链",
+      "desc": "五张连续点数牌",
+      "chips": 30,
+      "mult": 4,
+      "levelChips": 30,
+      "levelMult": 3,
+      "order": 5
+    },
+    {
+      "key": "flush",
+      "name": "随大流",
+      "desc": "五张同花色牌",
+      "chips": 35,
+      "mult": 4,
+      "levelChips": 15,
+      "levelMult": 2,
+      "order": 6
+    },
+    {
+      "key": "full_house",
+      "name": "小众哥",
+      "desc": "三条加一对",
+      "chips": 40,
+      "mult": 4,
+      "levelChips": 25,
+      "levelMult": 2,
+      "order": 7
+    },
+    {
+      "key": "four_kind",
+      "name": "小丑时刻",
+      "desc": "四张同点数牌",
+      "chips": 60,
+      "mult": 7,
+      "levelChips": 30,
+      "levelMult": 3,
+      "order": 8
+    },
+    {
+      "key": "straight_flush",
+      "name": "小丑传说",
+      "desc": "五张同花色连续点数牌",
+      "chips": 100,
+      "mult": 8,
+      "levelChips": 40,
+      "levelMult": 4,
+      "order": 9
+    }
+  ],
+  "rankChips": {
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 6,
+    "7": 7,
+    "8": 8,
+    "9": 9,
+    "10": 10,
+    "J": 10,
+    "Q": 10,
+    "K": 10,
+    "A": 11
+  },
+  "rules": {
+    "handsPerRound": 4,
+    "discardsPerRound": 3,
+    "handSize": 8,
+    "maxPlayed": 5,
+    "jokerSlots": 5,
+    "consumableSlots": 2,
+    "startingMoney": 4,
+    "interestPer": 5,
+    "interestCap": 5,
+    "handBonusPerRemainingHand": 1,
+    "anteBaseChips": [
+      300,
+      800,
+      2000,
+      5000,
+      11000,
+      20000,
+      35000,
+      50000
+    ],
+    "blindMult": {
+      "small": 1,
+      "big": 1.5,
+      "boss": 2
+    },
+    "blindReward": {
+      "small": 3,
+      "big": 4,
+      "boss": 5
+    },
+    "shop": {
+      "jokerSlots": 3,
+      "consumableSlots": 2,
+      "rerollBase": 5,
+      "rerollIncrement": 1
+    },
+    "rarityWeight": {
+      "common": 70,
+      "uncommon": 25,
+      "rare": 5,
+      "legendary": 0
+    },
+    "consumablePrice": {
+      "tarot": 3,
+      "planet": 3,
+      "spectral": 4
+    },
+    "sellRatio": 0.5
+  },
+  "enhancements": {
+    "bonus": {
+      "chips": 30
+    },
+    "mult": {
+      "mult": 4
+    },
+    "wild": {
+      "wild": true
+    },
+    "glass": {
+      "mult": 2,
+      "shatter": [
+        1,
+        4
+      ]
+    },
+    "steel": {
+      "heldMult": 1.5
+    },
+    "stone": {
+      "chips": 50
+    },
+    "gold": {
+      "heldMoney": 3
+    },
+    "lucky": {
+      "mult": [
+        1,
+        5,
+        20
+      ],
+      "money": [
+        1,
+        15,
+        20
+      ]
+    }
+  },
+  "editions": {
+    "foil": {
+      "chips": 50,
+      "price": 2
+    },
+    "holographic": {
+      "mult": 10,
+      "price": 3
+    },
+    "polychrome": {
+      "mult": 1.5,
+      "price": 5
+    },
+    "negative": {
+      "jokerSlots": 1,
+      "price": 5
+    }
+  }
+}

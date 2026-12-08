@@ -1,0 +1,58 @@
+{
+  "_comment": "《小丑牌》原版基础数值（Excel 里没有的部分）。改动这里后运行 npm run sync 生效。",
+  "rules": {
+    "handsPerRound": 4,
+    "discardsPerRound": 3,
+    "handSize": 8,
+    "maxPlayed": 5,
+    "jokerSlots": 5,
+    "consumableSlots": 2,
+    "startingMoney": 4,
+    "interestPer": 5,
+    "interestCap": 5,
+    "handBonusPerRemainingHand": 1,
+    "anteBaseChips": [300, 800, 2000, 5000, 11000, 20000, 35000, 50000],
+    "blindMult": { "small": 1, "big": 1.5, "boss": 2 },
+    "blindReward": { "small": 3, "big": 4, "boss": 5 },
+    "shop": {
+      "jokerSlots": 3,
+      "consumableSlots": 2,
+      "rerollBase": 5,
+      "rerollIncrement": 1
+    },
+    "rarityWeight": { "common": 70, "uncommon": 25, "rare": 5, "legendary": 0 },
+    "consumablePrice": { "tarot": 3, "planet": 3, "spectral": 4 },
+    "sellRatio": 0.5
+  },
+  "rankChips": {
+    "2": 2, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7, "8": 8, "9": 9, "10": 10,
+    "J": 10, "Q": 10, "K": 10, "A": 11
+  },
+  "hands": {
+    "high_card": { "chips": 5, "mult": 1, "levelChips": 10, "levelMult": 1, "order": 1 },
+    "pair": { "chips": 10, "mult": 2, "levelChips": 15, "levelMult": 1, "order": 2 },
+    "two_pair": { "chips": 20, "mult": 2, "levelChips": 20, "levelMult": 1, "order": 3 },
+    "three_kind": { "chips": 30, "mult": 3, "levelChips": 20, "levelMult": 2, "order": 4 },
+    "straight": { "chips": 30, "mult": 4, "levelChips": 30, "levelMult": 3, "order": 5 },
+    "flush": { "chips": 35, "mult": 4, "levelChips": 15, "levelMult": 2, "order": 6 },
+    "full_house": { "chips": 40, "mult": 4, "levelChips": 25, "levelMult": 2, "order": 7 },
+    "four_kind": { "chips": 60, "mult": 7, "levelChips": 30, "levelMult": 3, "order": 8 },
+    "straight_flush": { "chips": 100, "mult": 8, "levelChips": 40, "levelMult": 4, "order": 9 }
+  },
+  "enhancements": {
+    "bonus": { "chips": 30 },
+    "mult": { "mult": 4 },
+    "wild": { "wild": true },
+    "glass": { "mult": 2, "shatter": [1, 4] },
+    "steel": { "heldMult": 1.5 },
+    "stone": { "chips": 50 },
+    "gold": { "heldMoney": 3 },
+    "lucky": { "mult": [1, 5, 20], "money": [1, 15, 20] }
+  },
+  "editions": {
+    "foil": { "chips": 50, "price": 2 },
+    "holographic": { "mult": 10, "price": 3 },
+    "polychrome": { "mult": 1.5, "price": 5 },
+    "negative": { "jokerSlots": 1, "price": 5 }
+  }
+}
